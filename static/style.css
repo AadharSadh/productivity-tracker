@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* Focus Circle */
+.focus-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.focus-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1e293b, #0f172a);
+    border: 4px solid #3b82f6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.focus-circle:hover {
+    transform: scale(1.05);
+}
+
+.focus-circle.active {
+    border-color: #22c55e;
+    box-shadow: 0 0 25px rgba(34,197,94,0.5);
+}
+
+#focusTime {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+#focusLabel {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #334155;
+}
+
+button.primary {
+    background: #3b82f6;
+    font-weight: 600;
+}
+
+button.primary:hover {
+    background: #2563eb;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Cards */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    margin-bottom: 20px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+}
+
+th {
+    border-bottom: 2px solid #334155;
+}
+
+td {
+    border-bottom: 1px solid #334155;
+}
+
+tr:hover {
+    background: #334155;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: white;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background: #1e293b;
+    padding: 20px;
+    margin: 10% auto;
+    width: 300px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+    }
+
+    .modal-content {
+        width: 90%;
+    }
+}
