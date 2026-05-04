@@ -7,13 +7,13 @@ let focusSeconds = 0;
 let blockedApps = [];
 let weeklyRawDates = [];
 
-// -------------------- INIT --------------------
+// INIT
 window.onload = () => {
     loadWeekly();
     loadFocusStatus();
 };
 
-// -------------------- API --------------------
+// API
 async function fetchJSON(url, options = {}) {
     try {
         const res = await fetch(url, options);
@@ -23,7 +23,7 @@ async function fetchJSON(url, options = {}) {
     }
 }
 
-// -------------------- LOAD --------------------
+// LOAD
 async function loadWeekly() {
     const data = await fetchJSON("/tracker/weekly");
     if (!data) return;
@@ -52,7 +52,7 @@ async function loadDay(date) {
     renderTable(data);
 }
 
-// -------------------- CHARTS --------------------
+// CHARTS
 function renderBarChart(labels, values) {
     const ctx = document.getElementById("weekChart");
 
@@ -95,7 +95,7 @@ function renderPieChart(labels, values) {
     });
 }
 
-// -------------------- TABLE --------------------
+// TABLE
 function renderTable(data) {
     const table = document.getElementById("data-table");
     table.innerHTML = "";
@@ -110,7 +110,7 @@ function renderTable(data) {
     });
 }
 
-// -------------------- FOCUS --------------------
+// FOCUS
 function loadFocusStatus() {
     fetchJSON("/focus/status").then(data => {
         if (!data) return;
@@ -166,7 +166,7 @@ function stopFocus(showAlert = true) {
     focusSeconds = 0;
 }
 
-// -------------------- BLOCK APPS --------------------
+// BLOCK APPS
 function openBlockModal() {
     fetchJSON("/focus/status").then(data => {
         blockedApps = [...data.blocked_apps];
@@ -214,7 +214,7 @@ function saveBlockedApps() {
     }).then(closeModal);
 }
 
-// -------------------- HELPERS --------------------
+// HELPERS
 function formatDate(d) {
     return new Date(d).toDateString();
 }

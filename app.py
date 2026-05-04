@@ -15,7 +15,7 @@ app = Flask(__name__)
 blocked_apps = []
 focus_mode = False
 
-# -------------------- DATABASE --------------------
+# DATABASE
 def get_db():
     return sqlite3.connect("usage.db")
 
@@ -46,7 +46,7 @@ def save_session(app_name, start, end):
     conn.commit()
     conn.close()
 
-# -------------------- TRACKER --------------------
+# TRACKER
 def get_active_app():
     try:
         hwnd = win32gui.GetForegroundWindow()
@@ -77,7 +77,7 @@ def run_tracker():
 
         time.sleep(1)
 
-# -------------------- ROUTES --------------------
+# ROUTES
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -133,7 +133,7 @@ def block_apps_route():
     blocked_apps = request.get_json().get("apps", [])
     return jsonify({"status": "ok"})
 
-# -------------------- MAIN --------------------
+# MAIN
 def main():
     init_db()
 
