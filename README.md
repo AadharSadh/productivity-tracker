@@ -23,13 +23,13 @@ A simple web-based productivity tracker that helps users monitor focus time, tra
 
 📂 Project Structure
 
-productivity-tracker/
-├── app.py
-├── static/
-|    ├── script.js
-│    └── style.css
-└── templates/
-    └── index.html
+productivity-tracker/ 
+├── app.py 
+├── static/ 
+|    ├── script.js 
+|    └── style.css 
+└── templates/ 
+|    └── index.html
 
 ---
 
