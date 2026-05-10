@@ -26,8 +26,8 @@ A simple web-based productivity tracker that helps users monitor focus time, tra
 productivity-tracker/
 ├── app.py
 ├── static/
-│   ├── script.js
-│   └── style.css
+|    ├── script.js
+│    └── style.css
 └── templates/
     └── index.html
 
